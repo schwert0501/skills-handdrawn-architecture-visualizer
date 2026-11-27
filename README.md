@@ -4,15 +4,29 @@
 
 你只需要说清想判断什么，提炼、选布局、定视觉约束都由 Skill 负责。
 
+![手绘图 Skill 运行机制](./handdrawn-architecture-visualizer/images/skill-mechanism-v2.png)
+
 ## 安装
 
 把 [`handdrawn-architecture-visualizer-skill.zip`](./handdrawn-architecture-visualizer-skill.zip) 拖进对话框，说一句：
 
-```
+```text
 按包里的 INSTALL.md 装好这个 Skill
 ```
 
 也可以手动装：把 [`handdrawn-architecture-visualizer/`](./handdrawn-architecture-visualizer) 整个目录复制到你那个 Agent 实际加载 Skill 的目录下（`.claude/skills/`、`.codex/skills/`、`.comate/skills/` 等，以你自己的为准，别照抄别人的路径）。细节见 [INSTALL.md](./INSTALL.md)。
+
+### 装完测一下（30 秒）
+
+装好之后说这么一句，一定要拿 comate 也测一遍：
+
+```text
+帮我用手绘图风格画一个具身产业未来格局的架构图，这个架构图要足够大，信息要足够多
+```
+
+![具身产业未来格局](./handdrawn-architecture-visualizer/images/demo-embodied-industry-landscape.png)
+
+出来是白底 + 黑色手绘轮廓 + 少量橙色 + 16:9、文字为主图标很小，就对了。要是出来写实插画、3D、或者一大张人物图，说明 Skill 没被加载，回去看装的目录对不对。
 
 ## 出图靠宿主环境的生图工具
 
@@ -26,15 +40,11 @@ Skill 不带出图脚本，也不需要配任何凭证。每次画图前它会�
 
 清单里都不可用时，会再找环境里其他名字的生图能力；全都没有就只输出提炼后的文字结构。
 
-许可：[Apache License 2.0](./LICENSE)
-
-![手绘图 Skill 运行机制](./handdrawn-architecture-visualizer/images/skill-mechanism-v2.png)
-
 ---
 
-# AI 写得挑不出毛病我却读不下去（附解决）
+## AI 写得挑不出毛病我却读不下去（附解决）
 
-## 读不下去，不是我不行
+### 读不下去，不是我不行
 
 上周我 review 一份 AI 写的设计文档。4000 行，每条都有现状、改法、取舍
 
@@ -52,11 +62,11 @@ Skill 不带出图脚本，也不需要配任何凭证。每次画图前它会�
 
 每个问题，一张图
 
-## 一、「这次改动，到底该不该改？」
+### 一、「这次改动，到底该不该改？」
 
 提示词原话：
 
-```json
+```text
 修改目标是为了立即 ack 的收益是啥？
 我不改会怎样？因为平常也没遇到作业非预期 1 小时以上啊
 帮我用手绘图来表达
@@ -72,11 +82,11 @@ Skill 不带出图脚本，也不需要配任何凭证。每次画图前它会�
 
 我悟了。。。
 
-## 二、「这到底是不是个 bug？」
+### 二、「这到底是不是个 bug？」
 
 提示词原话：
 
-```json
+```text
 jm.log 这块我没太懂为啥有问题。我的预期就是不需要 24MB 日志的前 12MB 内容
 帮我用手绘图来表达
 ```
@@ -87,11 +97,11 @@ jm.log 这块我没太懂为啥有问题。我的预期就是不需要 24MB 日�
 
 **可改可不改**
 
-## 三、「这里面，有没有一个词是写反的？」
+### 三、「这里面，有没有一个词是写反的？」
 
 提示词原话：
 
-```json
+```text
 online 这个工作流核心设计.md 哪里是可能存在问题的？帮我用手绘图风格来表达核心流程和核心概念
 ```
 
@@ -105,11 +115,11 @@ DROP 那个框里，`updatable is False` 被写成了 `updatable ≠ False`
 
 **这种错，图上一眼能看见**
 
-## 四、「真出事了，这事是谁该管的？」
+### 四、「真出事了，这事是谁该管的？」
 
 提示词原话：
 
-```json
+```text
 写一下 online_job_manager 和 online_user_manager 的 docs，参考 group-sidecar-core-design.md，
 要带手绘图来体现核心设计，核心概念，核心交互，核心边界
 ```
@@ -118,13 +128,13 @@ DROP 那个框里，`updatable is False` 被写成了 `updatable ≠ False`
 
 架构文档都只写谁负责什么，可线上事故，全出在「两边都以为对方管」的地方
 
-## 边界很重要，而边界这个东西，用图来看，天然视觉优势啊~~
+**边界很重要，而边界这个东西，用图来看，天然视觉优势啊~~**
 
-## 五、「修了多少，还剩什么，谁在守着？」
+### 五、「修了多少，还剩什么，谁在守着？」
 
 提示词原话：
 
-```json
+```text
 好，结合之前整体的风险项给我输出一个修改计划吧，最好结合手绘图来输出给我 review，
 这样我能更好理解，更好 review
 ```
@@ -135,13 +145,11 @@ DROP 那个框里，`updatable is False` 被写成了 `updatable ≠ False`
 
 **这张现在是我们做稳定性评审的第一页**
 
-三个问题一张图答完
-
-## 我说的话，全部长这样
+### 我说的话，全部长这样
 
 把上面五句排在一起看，这就是我这一周说过的全部「提示词」：
 
-```
+```text
 批次四的架构改动，不太理解。我不改会怎样？
 jm.log 这块我没太懂为啥有问题。
 图片改了吗？我只看图片 review
@@ -154,27 +162,7 @@ jm.log 这块我没太懂为啥有问题。
 
 这套东西的门槛几乎为零：会提问就会用
 
-## 装完测一下（30 秒）
-
-装好之后说这么一句，一定要拿 comate 也测一遍：
-
-```
-帮我用手绘图风格画一个具身产业未来格局的架构图，这个架构图要足够大，信息要足够多
-```
-
-![具身产业未来格局](./handdrawn-architecture-visualizer/images/demo-embodied-industry-landscape.png)
-
-出来是白底 + 黑色手绘轮廓 + 少量橙色 + 16:9、文字为主图标很小，就对了。要是出来写实插画、3D、或者一大张人物图，说明 Skill 没被加载，回去看装的目录对不对。
-
-## 读到这里了
-
-## 如果对你有帮助
-
-## **顺手来个『赞』+『币』吧**
-
-## 这将是对我最大的鼓励~~
-
-## 我踩过的四个坑
+### 我踩过的四个坑
 
 **1. 先把文字写透，再画图**
 
@@ -198,12 +186,25 @@ jm.log 这块我没太懂为啥有问题。
 
 我上面那次省掉的架构改动，就是这么来的
 
+---
+
 ## 这是我的示例，欢迎围观
 
-- [01-生产异常信息汇总机器人设计](./handdrawn-architecture-visualizer/docs/01-智能报错信息汇总机器人.pptx)
-- [04-group 工作流状态卡死分析](./handdrawn-architecture-visualizer/docs/04-2-group工作流-后端-作业卡死复盘.pptx)
-- [05-在线工作流 corner case 问题优化](./handdrawn-architecture-visualizer/docs/05-在线工作流重构.pptx)
-- [07-A10 GPU 端到端推理极致优化](./handdrawn-architecture-visualizer/docs/07-GPU推理模式重构-汇报.pptx)
+| 汇报主题 | 文件 |
+|---|---|
+| 01 生产异常信息汇总机器人设计 | [01-智能报错信息汇总机器人.pptx](./handdrawn-architecture-visualizer/docs/01-智能报错信息汇总机器人.pptx) |
+| 04 group 工作流状态卡死分析 | [04-2-group工作流-后端-作业卡死复盘.pptx](./handdrawn-architecture-visualizer/docs/04-2-group工作流-后端-作业卡死复盘.pptx) |
+| 05 在线工作流 corner case 问题优化 | [05-在线工作流重构.pptx](./handdrawn-architecture-visualizer/docs/05-在线工作流重构.pptx) |
+| 07 A10 GPU 端到端推理极致优化 | [07-GPU推理模式重构-汇报.pptx](./handdrawn-architecture-visualizer/docs/07-GPU推理模式重构-汇报.pptx) |
+
+## 许可
+
+[Apache License 2.0](./LICENSE)
+
+---
+
+读到这里了，如果对你有帮助，顺手来个 ⭐ **Star** 吧，这将是对我最大的鼓励~~
+
 
 
 
