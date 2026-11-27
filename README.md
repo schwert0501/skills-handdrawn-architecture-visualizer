@@ -28,7 +28,7 @@ Skill 不带出图脚本，也不需要配任何凭证。每次画图前它会�
 
 许可：[Apache License 2.0](./LICENSE)
 
-![手绘图 Skill 运行机制](./handdrawn-architecture-visualizer/images/skill-mechanism-v1.png)
+![手绘图 Skill 运行机制](./handdrawn-architecture-visualizer/images/skill-mechanism-v2.png)
 
 ---
 
